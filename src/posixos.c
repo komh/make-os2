@@ -113,11 +113,15 @@ make_job_rfd ()
   /* Pretend we succeeded.  */
   return 0;
 #else
-  EINTRLOOP (job_rfd, dup (job_fds[0]));
-  if (job_rfd >= 0)
-    fd_noinherit (job_rfd);
+  int rfd;
 
-  return job_rfd;
+  EINTRLOOP (rfd, dup (job_fds[0]));
+  job_rfd = rfd;
+
+  if (rfd >= 0)
+    fd_noinherit (rfd);
+
+  return rfd;
 #endif
 }
 
