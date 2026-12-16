@@ -201,7 +201,7 @@ static char *posixly_correct;
 /* Avoid depending on library functions or files
    whose names are inconsistent.  */
 
-#ifndef getenv
+#if !defined getenv && !defined __EMX__
 extern char *getenv ();
 #endif
 
